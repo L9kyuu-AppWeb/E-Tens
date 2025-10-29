@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>E-Tens - Aplikasi Edukasi Hipertensi & Pencegahan Tekanan Darah Tinggi</title>
+    <meta name="title" content="E-Tens - Aplikasi Edukasi Hipertensi & Pencegahan Tekanan Darah Tinggi">
+    <meta name="description" content="E-Tens adalah platform edukasi kesehatan tentang hipertensi (tekanan darah tinggi). Cek gejala, kalkulator tekanan darah, tips pencegahan, dan terapi alami untuk menurunkan hipertensi.">
+    <meta name="keywords" content="hipertensi, tekanan darah tinggi, e-tens, etens, edukasi hipertensi, gejala hipertensi, pencegahan hipertensi, kalkulator tekanan darah, terapi hipertensi, obat alami hipertensi, WHO hipertensi, silent killer">
+    <meta name="author" content="E-Tens">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Indonesian">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:title" content="E-Tens - Aplikasi Edukasi Hipertensi & Pencegahan Tekanan Darah Tinggi">
+    <meta property="og:description" content="Platform edukasi lengkap tentang hipertensi. Kenali gejala, cek tekanan darah, dan pelajari cara pencegahan hipertensi dengan E-Tens.">
+    <meta property="og:image" content="">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="">
+    <meta property="twitter:title" content="E-Tens - Aplikasi Edukasi Hipertensi">
+    <meta property="twitter:description" content="Platform edukasi lengkap tentang hipertensi. Kenali gejala, cek tekanan darah, dan pelajari cara pencegahan hipertensi.">
+    <meta property="twitter:image" content="">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="">
+    
+    <!-- Schema.org markup for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "E-Tens",
+      "alternateName": "E-Tens Aplikasi Hipertensi",
+      "description": "Aplikasi edukasi kesehatan untuk hipertensi dengan fitur kalkulator tekanan darah, informasi gejala, dan tips pencegahan",
+      "url": "",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "150"
+      }
+    }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hidden-page {
+            display: none;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        .nav-active {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-heartbeat text-3xl text-purple-600"></i>
+                    <span class="ml-3 text-xl font-bold text-gray-800">E-Tens</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-1">
+                    <button onclick="showPage('home')" class="nav-btn nav-active px-4 py-2 rounded-lg text-sm font-medium transition">
+                        <i class="fas fa-home mr-2"></i>Beranda
+                    </button>
+                    <button onclick="showPage('info')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition hover:bg-gray-100">
+                        <i class="fas fa-info-circle mr-2"></i>Informasi
+                    </button>
+                    <button onclick="showPage('symptoms')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition hover:bg-gray-100">
+                        <i class="fas fa-stethoscope mr-2"></i>Gejala
+                    </button>
+                    <button onclick="showPage('prevention')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition hover:bg-gray-100">
+                        <i class="fas fa-shield-alt mr-2"></i>Pencegahan
+                    </button>
+                    <button onclick="showPage('therapy')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition hover:bg-gray-100">
+                        <i class="fas fa-leaf mr-2"></i>Terapi
+                    </button>
+                    <button onclick="showPage('calculator')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition hover:bg-gray-100">
+                        <i class="fas fa-calculator mr-2"></i>Kalkulator
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2">
+                    <i class="fas fa-bars text-2xl text-gray-700"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <button onclick="showPage('home'); closeMobileMenu();" class="nav-btn-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition nav-active mb-1">
+                    <i class="fas fa-home mr-2"></i>Beranda
+                </button>
+                <button onclick="showPage('info'); closeMobileMenu();" class="nav-btn-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition hover:bg-gray-100 mb-1">
+                    <i class="fas fa-info-circle mr-2"></i>Informasi
+                </button>
+                <button onclick="showPage('symptoms'); closeMobileMenu();" class="nav-btn-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition hover:bg-gray-100 mb-1">
+                    <i class="fas fa-stethoscope mr-2"></i>Gejala
+                </button>
+                <button onclick="showPage('prevention'); closeMobileMenu();" class="nav-btn-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition hover:bg-gray-100 mb-1">
+                    <i class="fas fa-shield-alt mr-2"></i>Pencegahan
+                </button>
+                <button onclick="showPage('therapy'); closeMobileMenu();" class="nav-btn-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition hover:bg-gray-100 mb-1">
+                    <i class="fas fa-leaf mr-2"></i>Terapi
+                </button>
+                <button onclick="showPage('calculator'); closeMobileMenu();" class="nav-btn-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition hover:bg-gray-100">
+                    <i class="fas fa-calculator mr-2"></i>Kalkulator
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-16">
+        <!-- Home Page -->
+        <div id="home" class="page active-page">
+            <!-- Hero Section -->
+            <div class="gradient-bg text-white py-20 px-4">
+                <div class="max-w-4xl mx-auto text-center fade-in">
+                    <i class="fas fa-heartbeat text-6xl mb-6"></i>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">E-Tens: Edukasi Hipertensi</h1>
+                    <p class="text-xl md:text-2xl mb-8 opacity-90">Kenali dan Cegah "The Silent Killer"</p>
+                    <button onclick="showPage('info')" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:shadow-2xl transition transform hover:scale-105">
+                        Pelajari Lebih Lanjut
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="max-w-7xl mx-auto px-4 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl shadow-lg p-8 text-center card-hover">
+                        <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-globe text-3xl text-red-600"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-2">1,28 Juta</h3>
+                        <p class="text-gray-600">Penderita Hipertensi Global (30-79 tahun)</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-8 text-center card-hover">
+                        <div class="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-heartbeat text-3xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-2">70%</h3>
+                        <p class="text-gray-600">Risiko Penyakit Jantung Koroner</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-8 text-center card-hover">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-3xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-2">100%</h3>
+                        <p class="text-gray-600">Dapat Dicegah dengan Gaya Hidup Sehat</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Access Cards -->
+            <div class="max-w-7xl mx-auto px-4 pb-16">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Akses Cepat</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div onclick="showPage('symptoms')" class="bg-white rounded-2xl shadow-lg p-6 cursor-pointer card-hover">
+                        <div class="bg-purple-100 w-14 h-14 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-stethoscope text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Cek Gejala</h3>
+                        <p class="text-gray-600 mb-4">Kenali tanda-tanda hipertensi sejak dini</p>
+                        <span class="text-purple-600 font-semibold">Pelajari <i class="fas fa-arrow-right ml-2"></i></span>
+                    </div>
+                    
+                    <div onclick="showPage('calculator')" class="bg-white rounded-2xl shadow-lg p-6 cursor-pointer card-hover">
+                        <div class="bg-green-100 w-14 h-14 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-calculator text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Kalkulator Tekanan Darah</h3>
+                        <p class="text-gray-600 mb-4">Cek status tekanan darah Anda</p>
+                        <span class="text-green-600 font-semibold">Hitung Sekarang <i class="fas fa-arrow-right ml-2"></i></span>
+                    </div>
+                    
+                    <div onclick="showPage('therapy')" class="bg-white rounded-2xl shadow-lg p-6 cursor-pointer card-hover">
+                        <div class="bg-teal-100 w-14 h-14 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-leaf text-2xl text-teal-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Terapi Alami</h3>
+                        <p class="text-gray-600 mb-4">Resep herbal untuk menurunkan tekanan darah</p>
+                        <span class="text-teal-600 font-semibold">Lihat Resep <i class="fas fa-arrow-right ml-2"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Page -->
+        <div id="info" class="page hidden-page">
+            <div class="max-w-5xl mx-auto px-4 py-12">
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-8 fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-purple-100 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-info-circle text-2xl text-purple-600"></i>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Apa Itu Hipertensi?</h1>
+                    </div>
+                    
+                    <div class="prose max-w-none">
+                        <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                            Hipertensi atau tekanan darah tinggi sering disebut sebagai <strong>"The Silent Killer"</strong> dan merupakan faktor risiko terbesar yang dapat menyebabkan kematian. Penyakit ini dapat menyerang semua kelompok usia, namun paling sering dialami oleh kelompok usia lansia.
+                        </p>
+                        
+                        <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-xl mb-6">
+                            <p class="text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>Fakta Penting
+                            </p>
+                            <p class="text-gray-700">
+                                Estimasi prevalensi hipertensi secara global sebesar 1,28 juta penderita berusia 30-79 tahun dari total penduduk dunia di negara berkembang dan menengah tahun 2021 (World Health Organization, 2021).
+                            </p>
+                        </div>
+                        
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 mt-8">Klasifikasi Tekanan Darah (WHO)</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-green-50 rounded-xl p-6 border-l-4 border-green-500">
+                                <h3 class="font-bold text-green-800 mb-2 flex items-center">
+                                    <i class="fas fa-check-circle mr-2"></i>Normal
+                                </h3>
+                                <p class="text-gray-700">Sistolik: &lt; 120 mmHg | Diastolik: &lt; 80 mmHg</p>
+                            </div>
+                            
+                            <div class="bg-yellow-50 rounded-xl p-6 border-l-4 border-yellow-500">
+                                <h3 class="font-bold text-yellow-800 mb-2 flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-2"></i>Prehipertensi
+                                </h3>
+                                <p class="text-gray-700">Sistolik: 120-139 mmHg | Diastolik: 80-89 mmHg</p>
+                            </div>
+                            
+                            <div class="bg-orange-50 rounded-xl p-6 border-l-4 border-orange-500">
+                                <h3 class="font-bold text-orange-800 mb-2 flex items-center">
+                                    <i class="fas fa-exclamation mr-2"></i>Hipertensi Stadium 1
+                                </h3>
+                                <p class="text-gray-700">Sistolik: 140-159 mmHg | Diastolik: 90-99 mmHg</p>
+                            </div>
+                            
+                            <div class="bg-red-50 rounded-xl p-6 border-l-4 border-red-500">
+                                <h3 class="font-bold text-red-800 mb-2 flex items-center">
+                                    <i class="fas fa-times-circle mr-2"></i>Hipertensi Stadium 2
+                                </h3>
+                                <p class="text-gray-700">Sistolik: ≥ 160 mmHg | Diastolik: ≥ 100 mmHg</p>
+                            </div>
+                            
+                            <div class="bg-purple-50 rounded-xl p-6 border-l-4 border-purple-500">
+                                <h3 class="font-bold text-purple-800 mb-2 flex items-center">
+                                    <i class="fas fa-skull-crossbones mr-2"></i>Hipertensi Stadium 3 (Krisis)
+                                </h3>
+                                <p class="text-gray-700">Sistolik: ≥ 180 mmHg | Diastolik: ≥ 110 mmHg</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-xl p-6 mt-8">
+                            <h3 class="font-bold text-blue-800 mb-3 flex items-center text-lg">
+                                <i class="fas fa-lightbulb mr-2"></i>Mengapa Disebut "Silent Killer"?
+                            </h3>
+                            <p class="text-gray-700">
+                                Penyakit ini sering kali tidak terdeteksi karena tidak menunjukkan gejala yang jelas pada tahap awal. Banyak penderita tidak menyadari bahwa mereka memiliki tekanan darah tinggi hingga terjadi komplikasi serius. Oleh karena itu, penting untuk melakukan deteksi dini dan pengelolaan yang tepat.
+                            </p>
+                        </div>
+                        
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 mt-8">Komplikasi Hipertensi</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white border-2 border-red-200 rounded-xl p-5">
+                                <div class="flex items-center mb-3">
+                                    <div class="bg-red-100 w-10 h-10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-heart text-red-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800">Penyakit Jantung</h4>
+                                </div>
+                                <p class="text-gray-600 text-sm">70% pasien hipertensi kronis berisiko meninggal karena jantung koroner atau gagal jantung</p>
+                            </div>
+                            
+                            <div class="bg-white border-2 border-orange-200 rounded-xl p-5">
+                                <div class="flex items-center mb-3">
+                                    <div class="bg-orange-100 w-10 h-10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-brain text-orange-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800">Stroke</h4>
+                                </div>
+                                <p class="text-gray-600 text-sm">15% pasien mengalami kerusakan jaringan otak dan stroke berulang</p>
+                            </div>
+                            
+                            <div class="bg-white border-2 border-yellow-200 rounded-xl p-5">
+                                <div class="flex items-center mb-3">
+                                    <div class="bg-yellow-100 w-10 h-10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-kidneys text-yellow-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800">Gagal Ginjal</h4>
+                                </div>
+                                <p class="text-gray-600 text-sm">10% pasien mengalami gagal ginjal akibat hipertensi yang tidak terkontrol</p>
+                            </div>
+                            
+                            <div class="bg-white border-2 border-purple-200 rounded-xl p-5">
+                                <div class="flex items-center mb-3">
+                                    <div class="bg-purple-100 w-10 h-10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-eye text-purple-600"></i>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800">Kerusakan Mata</h4>
+                                </div>
+                                <p class="text-gray-600 text-sm">Hipertensi dapat merusak pembuluh darah mata dan menyebabkan gangguan penglihatan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faktor Risiko Section -->
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 fade-in">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8">Faktor Penyebab & Pemicu</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Faktor Gaya Hidup -->
+                        <div>
+                            <div class="flex items-center mb-6">
+                                <div class="bg-red-100 w-12 h-12 rounded-xl flex items-center justify-center mr-3">
+                                    <i class="fas fa-running text-red-600 text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800">Faktor Gaya Hidup</h3>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <i class="fas fa-utensils text-red-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Pola Makan</h4>
+                                        <p class="text-gray-600 text-sm">Mengonsumsi garam dan lemak jenuh berlebihan serta kekurangan kalium dapat meningkatkan risiko hipertensi</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-couch text-red-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Kurang Aktivitas Fisik</h4>
+                                        <p class="text-gray-600 text-sm">Gaya hidup sedentari atau jarang berolahraga dapat meningkatkan tekanan darah</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-smoking text-red-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Merokok & Alkohol</h4>
+                                        <p class="text-gray-600 text-sm">Nikotin dapat menyempitkan arteri, alkohol berlebih merusak pembuluh darah</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-brain text-red-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Stres Kronis</h4>
+                                        <p class="text-gray-600 text-sm">Stres berkepanjangan dapat meningkatkan tekanan darah secara signifikan</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Faktor Non-Gaya Hidup -->
+                        <div>
+                            <div class="flex items-center mb-6">
+                                <div class="bg-blue-100 w-12 h-12 rounded-xl flex items-center justify-center mr-3">
+                                    <i class="fas fa-dna text-blue-600 text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800">Faktor Non-Gaya Hidup</h3>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <i class="fas fa-users text-blue-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Genetik</h4>
+                                        <p class="text-gray-600 text-sm">Riwayat keluarga dengan hipertensi meningkatkan risiko seseorang untuk mengalaminya</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-hourglass-half text-blue-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Usia</h4>
+                                        <p class="text-gray-600 text-sm">Risiko hipertensi meningkat seiring bertambahnya usia, terutama di atas 65 tahun</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-weight text-blue-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Obesitas</h4>
+                                        <p class="text-gray-600 text-sm">Berat badan berlebih meningkatkan beban kerja jantung dan tekanan darah</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-hospital text-blue-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Penyakit Penyerta</h4>
+                                        <p class="text-gray-600 text-sm">Penyakit ginjal, diabetes, dan gangguan tiroid meningkatkan risiko hipertensi</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Symptoms Page -->
+        <div id="symptoms" class="page hidden-page">
+            <div class="max-w-5xl mx-auto px-4 py-12">
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-orange-100 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-stethoscope text-2xl text-orange-600"></i>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Gejala Hipertensi</h1>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-gray-700">
+                            <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                            Gejala hipertensi pada lansia sangat bervariasi, mulai dari tanpa gejala, sakit kepala ringan, hingga gejala lain yang hampir sama dengan penyakit lainnya. Kenali gejala-gejala berikut:
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 border-2 border-red-200">
+                            <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow">
+                                <i class="fas fa-head-side-cough text-3xl text-red-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Sakit Kepala</h3>
+                            <p class="text-gray-700">Rasa berat atau nyeri di bagian tengkuk yang persisten, terutama di pagi hari</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 border-2 border-purple-200">
+                            <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow">
+                                <i class="fas fa-dizzy text-3xl text-purple-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Pusing / Vertigo</h3>
+                            <p class="text-gray-700">Mumet atau sensasi berputar yang dapat mengganggu aktivitas sehari-hari</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 border-2 border-orange-200">
+                            <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow">
+                                <i class="fas fa-heartbeat text-3xl text-orange-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Jantung Berdebar</h3>
+                            <p class="text-gray-700">Detak jantung terasa cepat atau tidak teratur, terutama saat beraktivitas</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-6 border-2 border-yellow-200">
+                            <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow">
+                                <i class="fas fa-tired text-3xl text-yellow-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Mudah Lelah</h3>
+                            <p class="text-gray-700">Kelelahan berlebihan meski tidak melakukan aktivitas berat</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border-2 border-blue-200">
+                            <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow">
+                                <i class="fas fa-eye text-3xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Penglihatan Kabur</h3>
+                            <p class="text-gray-700">Pandangan menjadi tidak jelas atau berkabut, terutama mendadak</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-6 border-2 border-teal-200">
+                            <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow">
+                                <i class="fas fa-assistive-listening-systems text-3xl text-teal-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Telinga Berdenging</h3>
+                            <p class="text-gray-700">Tinnitus atau suara berdenging yang terus menerus di telinga</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-6 border-2 border-pink-200">
+                            <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow">
+                                <i class="fas fa-notes-medical text-3xl text-pink-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Mimisan</h3>
+                            <p class="text-gray-700">Perdarahan hidung yang terjadi tanpa sebab yang jelas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-red-50 border border-red-200 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold text-red-800 mb-4 flex items-center">
+                            <i class="fas fa-exclamation-triangle mr-3"></i>
+                            Peringatan Penting!
+                        </h3>
+                        <p class="text-gray-700 mb-4">
+                            Bila tidak dilakukan penanganan, risiko komplikasi sangat tinggi:
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-red-500 text-xs mt-2 mr-3"></i>
+                                <span class="text-gray-700"><strong>70% pasien</strong> hipertensi kronis berisiko meninggal karena jantung koroner atau gagal jantung</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-red-500 text-xs mt-2 mr-3"></i>
+                                <span class="text-gray-700"><strong>15% pasien</strong> terkena kerusakan jaringan otak dan stroke</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-red-500 text-xs mt-2 mr-3"></i>
+                                <span class="text-gray-700"><strong>10% pasien</strong> mengalami gagal ginjal</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-8 bg-blue-50 rounded-2xl p-6 border-2 border-blue-200">
+                        <h3 class="font-bold text-blue-900 mb-3 text-lg flex items-center">
+                            <i class="fas fa-user-md mr-2"></i>
+                            Kapan Harus ke Dokter?
+                        </h3>
+                        <p class="text-gray-700 mb-3">Segera konsultasi dengan dokter jika Anda mengalami:</p>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-blue-600 mr-2"></i>
+                                Salah satu atau lebih gejala di atas
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-blue-600 mr-2"></i>
+                                Tekanan darah di atas 140/90 mmHg
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-blue-600 mr-2"></i>
+                                Memiliki riwayat keluarga dengan hipertensi
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-blue-600 mr-2"></i>
+                                Berusia di atas 40 tahun (pemeriksaan rutin)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prevention Page -->
+        <div id="prevention" class="page hidden-page">
+            <div class="max-w-5xl mx-auto px-4 py-12">
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-green-100 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-shield-alt text-2xl text-green-600"></i>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Pencegahan Hipertensi</h1>
+                    </div>
+                    
+                    <p class="text-gray-700 text-lg mb-8">
+                        Hipertensi dapat dicegah dengan menerapkan gaya hidup sehat. Berikut adalah langkah-langkah pencegahan yang direkomendasikan WHO:
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-6 border-2 border-green-200">
+                            <div class="flex items-start">
+                                <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mr-4 shadow-md flex-shrink-0">
+                                    <i class="fas fa-apple-alt text-3xl text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-3">Pola Makan Sehat</h3>
+                                    <ul class="space-y-2 text-gray-700">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                            <span>Konsumsi buah-buahan dan sayuran minimal 5 porsi sehari</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                            <span>Kurangi asupan garam (maksimal 5 gram/hari atau 1 sendok teh)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                            <span>Batasi makanan berlemak jenuh dan kolesterol tinggi</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                            <span>Tingkatkan asupan kalium dari pisang, alpukat, dan sayuran hijau</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-6 border-2 border-blue-200">
+                            <div class="flex items-start">
+                                <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mr-4 shadow-md flex-shrink-0">
+                                    <i class="fas fa-running text-3xl text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-3">Aktivitas Fisik Teratur</h3>
+                                    <ul class="space-y-2 text-gray-700">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-blue-600 mr-2 mt-1"></i>
+                                            <span>Olahraga aerobik minimal 150 menit per minggu (30 menit/hari, 5 hari/minggu)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-blue-600 mr-2 mt-1"></i>
+                                            <span>Pilihan: jalan cepat, bersepeda, berenang, atau senam</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-blue-600 mr-2 mt-1"></i>
+                                            <span>Hindari gaya hidup sedentari (duduk terlalu lama)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-blue-600 mr-2 mt-1"></i>
+                                            <span>Lakukan peregangan dan pendinginan setelah aktivitas</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-red-50 to-pink-50 rounded-2xl p-6 border-2 border-red-200">
+                            <div class="flex items-start">
+                                <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mr-4 shadow-md flex-shrink-0">
+                                    <i class="fas fa-ban text-3xl text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-3">Hindari Rokok & Alkohol</h3>
+                                    <ul class="space-y-2 text-gray-700">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-times-circle text-red-600 mr-2 mt-1"></i>
+                                            <span>Berhenti merokok atau jangan mulai merokok</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-times-circle text-red-600 mr-2 mt-1"></i>
+                                            <span>Hindari paparan asap rokok (perokok pasif)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-times-circle text-red-600 mr-2 mt-1"></i>
+                                            <span>Batasi atau hindari konsumsi alkohol</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-times-circle text-red-600 mr-2 mt-1"></i>
+                                            <span>Nikotin dapat menyempitkan pembuluh darah dan meningkatkan tekanan darah</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl p-6 border-2 border-purple-200">
+                            <div class="flex items-start">
+                                <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mr-4 shadow-md flex-shrink-0">
+                                    <i class="fas fa-spa text-3xl text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-3">Kelola Stres</h3>
+                                    <ul class="space-y-2 text-gray-700">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-purple-600 mr-2 mt-1"></i>
+                                            <span>Praktikkan teknik relaksasi seperti meditasi dan yoga</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-purple-600 mr-2 mt-1"></i>
+                                            <span>Tidur cukup 7-8 jam per malam dengan kualitas baik</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-purple-600 mr-2 mt-1"></i>
+                                            <span>Luangkan waktu untuk hobi dan aktivitas yang menyenangkan</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-purple-600 mr-2 mt-1"></i>
+                                            <span>Jaga hubungan sosial yang positif dengan keluarga dan teman</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-2xl p-6 border-2 border-yellow-200">
+                            <div class="flex items-start">
+                                <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mr-4 shadow-md flex-shrink-0">
+                                    <i class="fas fa-weight text-3xl text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-3">Jaga Berat Badan Ideal</h3>
+                                    <ul class="space-y-2 text-gray-700">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-yellow-600 mr-2 mt-1"></i>
+                                            <span>Pertahankan BMI (Body Mass Index) antara 18,5-24,9</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-yellow-600 mr-2 mt-1"></i>
+                                            <span>Turunkan berat badan jika mengalami obesitas</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-yellow-600 mr-2 mt-1"></i>
+                                            <span>Kombinasikan pola makan sehat dengan olahraga teratur</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-yellow-600 mr-2 mt-1"></i>
+                                            <span>Penurunan 5-10% berat badan dapat menurunkan tekanan darah signifikan</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-teal-50 to-green-50 rounded-2xl p-6 border-2 border-teal-200">
+                            <div class="flex items-start">
+                                <div class="bg-white w-14 h-14 rounded-xl flex items-center justify-center mr-4 shadow-md flex-shrink-0">
+                                    <i class="fas fa-heartbeat text-3xl text-teal-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-3">Pemeriksaan Rutin</h3>
+                                    <ul class="space-y-2 text-gray-700">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-teal-600 mr-2 mt-1"></i>
+                                            <span>Cek tekanan darah secara teratur (minimal 6 bulan sekali)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-teal-600 mr-2 mt-1"></i>
+                                            <span>Lakukan medical check-up lengkap setahun sekali</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-teal-600 mr-2 mt-1"></i>
+                                            <span>Monitor kadar gula darah dan kolesterol</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-teal-600 mr-2 mt-1"></i>
+                                            <span>Konsultasi dengan dokter jika memiliki faktor risiko</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 bg-blue-100 rounded-2xl p-6 border-2 border-blue-300">
+                        <h3 class="font-bold text-blue-900 mb-3 text-lg flex items-center">
+                            <i class="fas fa-lightbulb mr-2"></i>
+                            Tips Praktis Sehari-hari
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
+                            <div class="flex items-start">
+                                <i class="fas fa-arrow-right text-blue-600 mr-2 mt-1"></i>
+                                <span>Gunakan tangga daripada lift</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-arrow-right text-blue-600 mr-2 mt-1"></i>
+                                <span>Parkir lebih jauh untuk berjalan kaki</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-arrow-right text-blue-600 mr-2 mt-1"></i>
+                                <span>Bawa bekal makanan sehat dari rumah</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-arrow-right text-blue-600 mr-2 mt-1"></i>
+                                <span>Minum air putih minimal 8 gelas sehari</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-arrow-right text-blue-600 mr-2 mt-1"></i>
+                                <span>Batasi kafein dan minuman manis</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-arrow-right text-blue-600 mr-2 mt-1"></i>
+                                <span>Atur jadwal tidur yang konsisten</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Therapy Page -->
+        <div id="therapy" class="page hidden-page">
+            <div class="max-w-5xl mx-auto px-4 py-12">
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-teal-100 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-leaf text-2xl text-teal-600"></i>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Terapi Komplementer</h1>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-xl mb-8">
+                        <p class="text-gray-700">
+                            <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                            Terapi alami berikut dapat membantu menurunkan tekanan darah sebagai <strong>pelengkap</strong> pengobatan medis. Konsultasikan dengan dokter sebelum menggunakan terapi herbal.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Rebusan Daun Seledri -->
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border-2 border-green-200 card-hover">
+                            <div class="bg-white w-16 h-16 rounded-2xl flex items-center justify-center mb-4 shadow-md">
+                                <i class="fas fa-seedling text-4xl text-green-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Rebusan Daun Seledri</h3>
+                            
+                            <div class="mb-4">
+                                <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                    <i class="fas fa-mortar-pestle text-green-600 mr-2"></i>
+                                    Bahan & Pembuatan:
+                                </h4>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-green-500 text-xs mt-2 mr-2"></i>
+                                        <span>2 batang daun seledri segar</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-green-500 text-xs mt-2 mr-2"></i>
+                                        <span>100 ml air bersih</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-green-500 text-xs mt-2 mr-2"></i>
+                                        <span>Rebus selama 15 menit hingga mendidih</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-green-500 text-xs mt-2 mr-2"></i>
+                                        <span>Saring dan minum selagi hangat</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-4 border-2 border-green-200">
+                                <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                    <i class="fas fa-clock text-green-600 mr-2"></i>
+                                    Cara Penggunaan:
+                                </h4>
+                                <p class="text-gray-700"><strong>2x sehari</strong> (pagi dan sore)</p>
+                            </div>
+                            
+                            <div class="mt-4 bg-green-100 rounded-lg p-3">
+                                <p class="text-sm text-gray-700">
+                                    <i class="fas fa-check-circle text-green-600 mr-1"></i>
+                                    Seledri mengandung phthalide yang membantu relaksasi pembuluh darah
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Jus Tomat -->
+                        <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-6 border-2 border-red-200 card-hover">
+                            <div class="bg-white w-16 h-16 rounded-2xl flex items-center justify-center mb-4 shadow-md">
+                                <i class="fas fa-apple-alt text-4xl text-red-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Jus Tomat</h3>
+                            
+                            <div class="mb-4">
+                                <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                    <i class="fas fa-blender text-red-600 mr-2"></i>
+                                    Bahan & Pembuatan:
+                                </h4>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-red-500 text-xs mt-2 mr-2"></i>
+                                        <span>2 buah tomat segar (ukuran sedang)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-red-500 text-xs mt-2 mr-2"></i>
+                                        <span>50 ml air matang</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-red-500 text-xs mt-2 mr-2"></i>
+                                        <span>Gula secukupnya (opsional, hindari berlebihan)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-red-500 text-xs mt-2 mr-2"></i>
+                                        <span>Blender semua bahan hingga halus</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-4 border-2 border-red-200">
+                                <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                    <i class="fas fa-clock text-red-600 mr-2"></i>
+                                    Cara Penggunaan:
+                                </h4>
+                                <p class="text-gray-700"><strong>1x sehari</strong> (pagi hari sebelum makan)</p>
+                            </div>
+                            
+                            <div class="mt-4 bg-red-100 rounded-lg p-3">
+                                <p class="text-sm text-gray-700">
+                                    <i class="fas fa-check-circle text-red-600 mr-1"></i>
+                                    Kaya likopen dan kalium yang membantu menurunkan tekanan darah
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Jus Mentimun -->
+                        <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-2xl p-6 border-2 border-teal-200 card-hover">
+                            <div class="bg-white w-16 h-16 rounded-2xl flex items-center justify-center mb-4 shadow-md">
+                                <i class="fas fa-glass-whiskey text-4xl text-teal-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Jus Mentimun</h3>
+                            
+                            <div class="mb-4">
+                                <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                    <i class="fas fa-blender text-teal-600 mr-2"></i>
+                                    Bahan & Pembuatan:
+                                </h4>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-teal-500 text-xs mt-2 mr-2"></i>
+                                        <span>200 gram mentimun segar (1-2 buah)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-teal-500 text-xs mt-2 mr-2"></i>
+                                        <span>Air secukupnya (100-150 ml)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-teal-500 text-xs mt-2 mr-2"></i>
+                                        <span>Cuci bersih mentimun dan potong-potong</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-teal-500 text-xs mt-2 mr-2"></i>
+                                        <span>Blender dengan air hingga halus</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-4 border-2 border-teal-200">
+                                <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                    <i class="fas fa-clock text-teal-600 mr-2"></i>
+                                    Cara Penggunaan:
+                                </h4>
+                                <p class="text-gray-700"><strong>2x sehari</strong> (pagi dan malam)</p>
+                            </div>
+                            
+                            <div class="mt-4 bg-teal-100 rounded-lg p-3">
+                                <p class="text-sm text-gray-700">
+                                    <i class="fas fa-check-circle text-teal-600 mr-1"></i>
+                                    Tinggi kalium dan rendah natrium, efektif menurunkan tekanan darah
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Rebusan Jahe Putih -->
+                        <div class="bg-gradient-to-br from-orange-50 to-yellow-50 rounded-2xl p-6 border-2 border-orange-200 card-hover">
+                            <div class="bg-white w-16 h-16 rounded-2xl flex items-center justify-center mb-4 shadow-md">
+                                <i class="fas fa-fire text-4xl text-orange-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Rebusan Jahe Putih</h3>
+                            
+                            <div class="mb-4">
+                                <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                    <i class="fas fa-mortar-pestle text-orange-600 mr-2"></i>
+                                    Bahan & Pembuatan:
+                                </h4>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-orange-500 text-xs mt-2 mr-2"></i>
+                                        <span>Jahe putih segar secukupnya (2-3 ruas jari)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-orange-500 text-xs mt-2 mr-2"></i>
+                                        <span>100 ml air bersih</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-orange-500 text-xs mt-2 mr-2"></i>
+                                        <span>Cuci dan kupas jahe, lalu memarkan</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-circle text-orange-500 text-xs mt-2 mr-2"></i>
+                                        <span>Rebus hingga mendidih dan air berubah warna</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-4 border-2 border-orange-200">
+                                <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                    <i class="fas fa-clock text-orange-600 mr-2"></i>
+                                    Cara Penggunaan:
+                                </h4>
+                                <p class="text-gray-700"><strong>1x sehari setiap sore</strong> selama 5 hari berturut-turut</p>
+                            </div>
+                            
+                            <div class="mt-4 bg-orange-100 rounded-lg p-3">
+                                <p class="text-sm text-gray-700">
+                                    <i class="fas fa-check-circle text-orange-600 mr-1"></i>
+                                    Mengandung gingerol yang membantu melancarkan peredaran darah
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 bg-red-50 border-2 border-red-200 rounded-2xl p-6">
+                        <h3 class="font-bold text-red-900 mb-3 text-lg flex items-center">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Peringatan Penting
+                        </h3>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-red-500 text-xs mt-2 mr-2"></i>
+                                <span>Terapi herbal <strong>BUKAN pengganti</strong> obat dari dokter</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-red-500 text-xs mt-2 mr-2"></i>
+                                <span>Tetap konsumsi obat yang diresepkan dokter</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-red-500 text-xs mt-2 mr-2"></i>
+                                <span>Konsultasikan dengan dokter sebelum menggunakan terapi herbal</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-red-500 text-xs mt-2 mr-2"></i>
+                                <span>Hentikan penggunaan jika terjadi reaksi alergi</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-red-500 text-xs mt-2 mr-2"></i>
+                                <span>Monitor tekanan darah secara rutin</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-6 bg-blue-50 rounded-2xl p-6 border-2 border-blue-200">
+                        <h3 class="font-bold text-blue-900 mb-3 text-lg flex items-center">
+                            <i class="fas fa-book-medical mr-2"></i>
+                            Referensi Ilmiah
+                        </h3>
+                        <div class="space-y-2 text-sm text-gray-700">
+                            <p>• Amelina, N., et al. (2020) - Pengaruh Pemberian Air Rebusan Jahe</p>
+                            <p>• Cholifah, N. & Hartinah, D. (2021) - Pengaruh Pemberian Jus Tomat</p>
+                            <p>• Suryarinilsih, Y., et al. (2023) - Effectiveness of Cucumber Juice</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Page -->
+        <div id="calculator" class="page hidden-page">
+            <div class="max-w-4xl mx-auto px-4 py-12">
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-purple-100 w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-calculator text-2xl text-purple-600"></i>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Kalkulator Tekanan Darah</h1>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-8">
+                        Masukkan nilai tekanan darah Anda untuk mengetahui status kesehatan Anda:
+                    </p>
+                    
+                    <div class="bg-gray-50 rounded-2xl p-6 mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    <i class="fas fa-arrow-up text-red-500 mr-2"></i>Tekanan Sistolik (mmHg)
+                                </label>
+                                <input type="number" id="systolic" placeholder="120" 
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none text-lg">
+                                <p class="text-sm text-gray-500 mt-1">Tekanan saat jantung memompa</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    <i class="fas fa-arrow-down text-blue-500 mr-2"></i>Tekanan Diastolik (mmHg)
+                                </label>
+                                <input type="number" id="diastolic" placeholder="80" 
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none text-lg">
+                                <p class="text-sm text-gray-500 mt-1">Tekanan saat jantung beristirahat</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="calculateBP()" 
+                            class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-4 rounded-xl font-semibold text-lg hover:shadow-xl transition transform hover:scale-105">
+                            <i class="fas fa-calculator mr-2"></i>Hitung Status Tekanan Darah
+                        </button>
+                    </div>
+                    
+                    <div id="result" class="hidden">
+                        <div id="resultContent" class="rounded-2xl p-6 border-2"></div>
+                        
+                        <div class="mt-6 bg-blue-50 rounded-2xl p-6 border-2 border-blue-200">
+                            <h3 class="font-bold text-blue-900 mb-3 flex items-center">
+                                <i class="fas fa-info-circle mr-2"></i>Rekomendasi
+                            </h3>
+                            <div id="recommendation" class="text-gray-700"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 bg-gray-100 rounded-2xl p-6">
+                        <h3 class="font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-chart-line mr-2"></i>Referensi Klasifikasi
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between bg-green-50 p-3 rounded-lg">
+                                <span class="font-semibold text-green-800">Normal</span>
+                                <span class="text-gray-700">&lt; 120/80 mmHg</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-yellow-50 p-3 rounded-lg">
+                                <span class="font-semibold text-yellow-800">Prehipertensi</span>
+                                <span class="text-gray-700">120-139/80-89 mmHg</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-orange-50 p-3 rounded-lg">
+                                <span class="font-semibold text-orange-800">Hipertensi Stadium 1</span>
+                                <span class="text-gray-700">140-159/90-99 mmHg</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-red-50 p-3 rounded-lg">
+                                <span class="font-semibold text-red-800">Hipertensi Stadium 2</span>
+                                <span class="text-gray-700">≥ 160/100 mmHg</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-purple-50 p-3 rounded-lg">
+                                <span class="font-semibold text-purple-800">Hipertensi Stadium 3</span>
+                                <span class="text-gray-700">≥ 180/110 mmHg</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-heartbeat text-3xl text-purple-400"></i>
+                        <span class="ml-3 text-xl font-bold">E-Tens</span>
+                    </div>
+                    <p class="text-gray-400">Platform edukasi digital tentang hipertensi dan cara pencegahannya untuk Indonesia sehat.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Menu Cepat</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" onclick="showPage('home')" class="hover:text-white transition">Beranda</a></li>
+                        <li><a href="#" onclick="showPage('info')" class="hover:text-white transition">Informasi</a></li>
+                        <li><a href="#" onclick="showPage('symptoms')" class="hover:text-white transition">Gejala</a></li>
+                        <li><a href="#" onclick="showPage('prevention')" class="hover:text-white transition">Pencegahan</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Kontak Darurat</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i>119 (Ambulans)</li>
+                        <li><i class="fas fa-hospital mr-2"></i>Puskesmas Terdekat</li>
+                        <li><i class="fas fa-exclamation-triangle mr-2"></i>IGD Rumah Sakit</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 E-Tens - Edukasi Hipertensi. Informasi untuk edukasi kesehatan masyarakat Indonesia.</p>
+                <p class="mt-2 text-sm">Sumber Data: WHO, Kementerian Kesehatan RI | Dikembangkan untuk Indonesia Sehat</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+                page.classList.add('hidden-page');
+            });
+            
+            document.getElementById(pageName).classList.remove('hidden-page');
+            document.getElementById(pageName).classList.add('active-page');
+            
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('nav-active'));
+            event.target.classList.add('nav-active');
+            
+            const navBtnsMobile = document.querySelectorAll('.nav-btn-mobile');
+            navBtnsMobile.forEach(btn => btn.classList.remove('nav-active'));
+            event.target.classList.add('nav-active');
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+        
+        function calculateBP() {
+            const systolic = parseInt(document.getElementById('systolic').value);
+            const diastolic = parseInt(document.getElementById('diastolic').value);
+            
+            if (!systolic || !diastolic) {
+                alert('Mohon isi kedua nilai tekanan darah!');
+                return;
+            }
+            
+            if (systolic < 70 || systolic > 250 || diastolic < 40 || diastolic > 150) {
+                alert('Nilai yang dimasukkan tidak valid. Silakan periksa kembali.');
+                return;
+            }
+            
+            let status = '';
+            let color = '';
+            let icon = '';
+            let recommendation = '';
+            
+            if (systolic < 120 && diastolic < 80) {
+                status = 'Normal';
+                color = 'bg-green-50 border-green-500';
+                icon = 'fa-check-circle text-green-600';
+                recommendation = `
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                            <span>Pertahankan gaya hidup sehat Anda</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                            <span>Lanjutkan pola makan seimbang dan olahraga teratur</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mr-2 mt-1"></i>
+                            <span>Cek tekanan darah rutin setiap 6 bulan</span>
+                        </li>
+                    </ul>
+                `;
+            } else if ((systolic >= 120 && systolic <= 139) || (diastolic >= 80 && diastolic <= 89)) {
+                status = 'Prehipertensi';
+                color = 'bg-yellow-50 border-yellow-500';
+                icon = 'fa-exclamation-circle text-yellow-600';
+                recommendation = `
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-yellow-600 mr-2 mt-1"></i>
+                            <span>Mulai perubahan gaya hidup sehat sekarang</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-yellow-600 mr-2 mt-1"></i>
+                            <span>Kurangi asupan garam dan lemak jenuh</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-yellow-600 mr-2 mt-1"></i>
+                            <span>Tingkatkan aktivitas fisik minimal 150 menit/minggu</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-yellow-600 mr-2 mt-1"></i>
+                            <span>Monitor tekanan darah setiap 3 bulan</span>
+                        </li>
+                    </ul>
+                `;
+            } else if ((systolic >= 140 && systolic <= 159) || (diastolic >= 90 && diastolic <= 99)) {
+                status = 'Hipertensi Stadium 1';
+                color = 'bg-orange-50 border-orange-500';
+                icon = 'fa-exclamation text-orange-600';
+                recommendation = `
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-hospital text-orange-600 mr-2 mt-1"></i>
+                            <span><strong>Konsultasi dengan dokter segera</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-pills text-orange-600 mr-2 mt-1"></i>
+                            <span>Mungkin memerlukan pengobatan medis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-heartbeat text-orange-600 mr-2 mt-1"></i>
+                            <span>Perubahan gaya hidup sangat penting</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-chart-line text-orange-600 mr-2 mt-1"></i>
+                            <span>Monitor tekanan darah setiap 1-2 minggu</span>
+                        </li>
+                    </ul>
+                `;
+            } else if ((systolic >= 160 && systolic < 180) || (diastolic >= 100 && diastolic < 110)) {
+                status = 'Hipertensi Stadium 2';
+                color = 'bg-red-50 border-red-500';
+                icon = 'fa-times-circle text-red-600';
+                recommendation = `
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-ambulance text-red-600 mr-2 mt-1"></i>
+                            <span><strong>SEGERA konsultasi dengan dokter!</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-pills text-red-600 mr-2 mt-1"></i>
+                            <span>Memerlukan pengobatan medis intensif</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-notes-medical text-red-600 mr-2 mt-1"></i>
+                            <span>Risiko komplikasi tinggi - perlu penanganan segera</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-chart-bar text-red-600 mr-2 mt-1"></i>
+                            <span>Monitor tekanan darah setiap hari</span>
+                        </li>
+                    </ul>
+                `;
+            } else {
+                status = 'Hipertensi Stadium 3 (Krisis)';
+                color = 'bg-purple-50 border-purple-500';
+                icon = 'fa-skull-crossbones text-purple-600';
+                recommendation = `
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-hospital-alt text-purple-600 mr-2 mt-1"></i>
+                            <span><strong>DARURAT MEDIS! Hubungi 119 atau ke IGD segera!</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-exclamation-triangle text-purple-600 mr-2 mt-1"></i>
+                            <span>Risiko stroke, serangan jantung sangat tinggi</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-ambulance text-purple-600 mr-2 mt-1"></i>
+                            <span>Jangan tunda - butuh penanganan medis darurat</span>
+                        </li>
+                    </ul>
+                `;
+            }
+            
+            document.getElementById('resultContent').innerHTML = `
+                <div class="text-center">
+                    <i class="fas ${icon} text-6xl mb-4"></i>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">${status}</h3>
+                    <p class="text-xl text-gray-700 mb-4">Sistolik: ${systolic} mmHg | Diastolik: ${diastolic} mmHg</p>
+                </div>
+            `;
+            document.getElementById('resultContent').className = `rounded-2xl p-6 border-2 ${color}`;
+            document.getElementById('recommendation').innerHTML = recommendation;
+            document.getElementById('result').classList.remove('hidden');
+            
+            document.getElementById('result').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+        }
+    </script>
+</body>
+</html>
